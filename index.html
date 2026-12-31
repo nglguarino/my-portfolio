@@ -3,66 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Angelo Guarino — PhD Researcher in Natural Language Processing and Computational Social Science at Aarhus University and University of Padova.">
     <title>Angelo Guarino</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><text y=%2224%22 font-size=%2224%22 font-family=%22sans-serif%22 font-weight=%22bold%22>A</text></svg>">
+    <script>
+        (() => {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+        })();
+    </script>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
-        <!-- Navbar -->
         <header>
-            <nav>
+            <nav aria-label="Primary">
                 <ul>
-                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
                     <li><a href="projects.html">Projects</a></li>
+                    <li><a href="notes.html">Notes</a></li>
                 </ul>
+                <button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle light/dark mode">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span class="theme-toggle-thumb"></span>
+                </button>
             </nav>
         </header>
 
-        <!-- Main Content -->
         <main>
             <section id="home">
                 <h1>Angelo Guarino</h1>
-                <p>Driven by curiosity for understanding and advancing intelligent systems.
-                </p>
+                <p>PhD Researcher in the MSCA DEMINE network, pursuing a joint PhD in Linguistics, Cognitive Science and Semiotics at Aarhus University and in Computer Science at the University of Padova. I develop computational methods to model information landscapes across social media and broader media ecosystems, currently focusing on proxies to detect successful narrative hijacking in social media data.</p>
 
-
-                <p><strong>Research interests:</strong> Natural Language Processing • Large Language Models • Model Reasoning •
-                   Multi-Agent Systems • Explainable AI • Computer Vision </p>
+                <p><strong>Research interests:</strong> Natural Language Processing • Computational Social Science • Narrative &amp; Discourse Modeling • Information Ecosystems</p>
             </section>
 
             <section id="research">
                 <h2>Research</h2>
-                <p><strong>Graduate Researcher</strong> | NLP Group, University of Padova | March 2025 - Present<br>
-                   <em>Supervised by Prof. Giovanni Da San Martino</em></p>
-
-                <p>Building on the framework of SemEval 2025 Task 10, I am designing NLP pipelines that leverage
-                   LLM-based extraction and hierarchical clustering to automatically build multi-level narrative
-                   taxonomies from large news corpora.
-
-                <p>My work includes developing "narrative-aware" summarization
-                   techniques that capture and condense persuasive content using hierarchical narrative structures.</p>
-
-                <p><strong>Publication in preparation:</strong> Guarino, A., Sartori, E., & Da San Martino, G.
-                   "Hierarchical Narrative Understanding via LLM-Guided Clustering" (targeting ACL Rolling Review).</p>
+                <p><strong>PhD Researcher (MSCA DEMINE)</strong> | Aarhus University &amp; University of Padova | Sep 2026 - Present</p>
+                <p><strong>Graduate Researcher</strong> | NLP Group, University of Padova | Mar 2025 - Jul 2026</p>
             </section>
 
             <section id="work">
                 <h2>Work</h2>
-                <p>Previously, I worked at <a href="https://www.cubbit.io" target="_blank" rel="noopener noreferrer">
-                <img src="images/cubbitlogo.webp" alt="Cubbit Logo" class="company-logo">Cubbit</a> as an SDR and a Data Scientist.
-                </p>
+                <p>Previously, I worked at <a href="https://www.cubbit.io" target="_blank" rel="noopener noreferrer"><img src="images/cubbitlogo.webp" alt="Cubbit Logo" class="company-logo">Cubbit</a> as an SDR and a Data Scientist.</p>
             </section>
 
             <section id="tools">
                 <h2>Technical Skills</h2>
                 <ul>
                     <li><strong>Model Development:</strong> Designed novel architectures (FineGAN for inpainting), fine-tuned LLMs (Phi, Llama, Gemma) using PEFT methods, built custom models in PyTorch for Kaggle competitions</li>
-                    <li><strong>NLP & Language Understanding:</strong> Hierarchical topic modeling, LLM-guided clustering, multilingual text analysis, narrative-aware summarization</li>
+                    <li><strong>NLP &amp; Language Understanding:</strong> Hierarchical topic modeling, LLM-guided clustering, multilingual text analysis, narrative-aware summarization</li>
                     <li><strong>Theoretical Foundations:</strong> Convex/non-convex optimization, stochastic methods, statistical learning, information theory</li>
-                    <li><strong>Systems & Engineering:</strong> Python, PyTorch, LangChain, Weights & Biases, Gradio, Numpy, Pandas, Git, LaTeX, Docker</li>
+                    <li><strong>Systems &amp; Engineering:</strong> Python, PyTorch, LangChain, Weights &amp; Biases, Gradio, Numpy, Pandas, Git, LaTeX, Docker</li>
                 </ul>
             </section>
         </main>
     </div>
+    <script src="script.js"></script>
 </body>
 </html>

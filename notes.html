@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive research graph of papers, reading notes, and conceptual connections by Angelo Guarino.">
+    <title>Notes | Angelo Guarino</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><text y=%2224%22 font-size=%2224%22 font-family=%22sans-serif%22 font-weight=%22bold%22>A</text></svg>">
+    <script>
+        (() => {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav aria-label="Primary">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="notes.html" aria-current="page">Notes</a></li>
+                </ul>
+                <button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle light/dark mode">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span class="theme-toggle-thumb"></span>
+                </button>
+            </nav>
+        </header>
+    </div>
+
+    <main class="kms-shell">
+        <div class="kms-header-bar">
+            <h1>Notes</h1>
+            <p class="kms-subtitle">Connected papers, reading notes, and working ideas. Click any node to read and trace connections.</p>
+        </div>
+
+        <div class="kms-toolbar">
+            <div class="kms-toolbar-left">
+                <input type="search" id="kms-search" class="kms-input kms-search" placeholder="Search notes, papers, tags..." aria-label="Search knowledge graph">
+
+                <div class="kms-filter-group" role="group" aria-label="Filter by node type">
+                    <button type="button" class="kms-filter-btn active" data-type="all">All</button>
+                    <button type="button" class="kms-filter-btn" data-type="paper">Papers</button>
+                    <button type="button" class="kms-filter-btn" data-type="note">Notes</button>
+                </div>
+
+                <select id="kms-collection-filter" class="kms-select" aria-label="Filter by collection">
+                    <option value="all">All collections</option>
+                </select>
+
+                <span id="kms-stats" class="kms-stats"></span>
+            </div>
+
+            <div class="kms-toolbar-right">
+                <span id="kms-sync-badge" class="kms-sync-badge" hidden>Synced</span>
+                <button type="button" id="kms-publish-btn" class="kms-btn kms-btn-primary" hidden>Publish</button>
+                <button type="button" id="kms-discard-btn" class="kms-btn" hidden title="Discard unpublished local draft">Discard</button>
+                <button type="button" id="kms-auth-btn" class="kms-btn kms-btn-ghost" title="Owner sign-in to add papers or notes">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span id="kms-auth-label">Owner</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="kms-workspace" class="kms-workspace">
+            <!-- Left Panel: Owner-only Workspace -->
+            <aside id="kms-editor-panel" class="kms-panel" aria-label="Knowledge editor" hidden>
+                <div class="kms-tabs" role="tablist">
+                    <button type="button" class="kms-tab active" data-tab="note" role="tab" aria-selected="true">+ Note</button>
+                    <button type="button" class="kms-tab" data-tab="paper" role="tab" aria-selected="false">+ Paper</button>
+                    <button type="button" class="kms-tab" data-tab="organize" role="tab" aria-selected="false">Organize</button>
+                </div>
+
+                <!-- Note / Paper Form -->
+                <form id="kms-item-form" class="kms-panel-body">
+                    <input type="hidden" id="kms-item-id">
+                    <input type="hidden" id="kms-item-type" value="note">
+
+                    <div class="kms-field">
+                        <label for="kms-title">Title</label>
+                        <input type="text" id="kms-title" class="kms-input" required placeholder="e.g. Narrative Framing in Social Media">
+                    </div>
+
+                    <div id="kms-paper-fields" hidden>
+                        <div class="kms-field kms-field-row">
+                            <div>
+                                <label for="kms-authors">Authors</label>
+                                <input type="text" id="kms-authors" class="kms-input" placeholder="e.g. Smith et al.">
+                            </div>
+                            <div>
+                                <label for="kms-year">Year</label>
+                                <input type="text" id="kms-year" class="kms-input" placeholder="2026">
+                            </div>
+                        </div>
+
+                        <div class="kms-field">
+                            <label for="kms-venue">Venue / Source</label>
+                            <input type="text" id="kms-venue" class="kms-input" placeholder="ACL, ICWSM, arXiv...">
+                        </div>
+
+                        <div class="kms-field">
+                            <label for="kms-pdf-file">Upload PDF (optional)</label>
+                            <input type="file" id="kms-pdf-file" class="kms-input" accept="application/pdf">
+                            <div id="kms-pdf-current" class="kms-hint"></div>
+                        </div>
+
+                        <div class="kms-field">
+                            <label for="kms-url">External URL / DOI / arXiv</label>
+                            <input type="url" id="kms-url" class="kms-input" placeholder="https://arxiv.org/abs/...">
+                        </div>
+                    </div>
+
+                    <div class="kms-field">
+                        <label for="kms-collection">Collection / Folder</label>
+                        <input type="text" id="kms-collection" class="kms-input" list="kms-collections-datalist" placeholder="e.g. Narrative Hijacking">
+                        <datalist id="kms-collections-datalist"></datalist>
+                    </div>
+
+                    <div class="kms-field">
+                        <label for="kms-tags">Tags (comma-separated)</label>
+                        <input type="text" id="kms-tags" class="kms-input" placeholder="nlp, narratives, social-media">
+                    </div>
+
+                    <div class="kms-field">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                            <label for="kms-content" style="margin-bottom:0;">Notes (Markdown)</label>
+                            <select id="kms-insert-wikilink" class="kms-select" style="padding:2px 6px;font-size:0.76rem;max-width:155px;" aria-label="Insert wikilink to node">
+                                <option value="">+ Link [[Node]]</option>
+                            </select>
+                        </div>
+                        <textarea id="kms-content" class="kms-textarea" placeholder="Write notes in Markdown. Reference any paper or note with [[Title]] to link them automatically."></textarea>
+                    </div>
+
+                    <div class="kms-field">
+                        <label>Explicit Connections</label>
+                        <div id="kms-connections-list" class="kms-connections-box"></div>
+                    </div>
+
+                    <div class="kms-form-actions">
+                        <button type="submit" id="kms-save-btn" class="kms-btn kms-btn-primary">Save Note</button>
+                        <button type="button" id="kms-reset-form-btn" class="kms-btn">New / Clear</button>
+                    </div>
+                </form>
+
+                <!-- Organize Tab -->
+                <div id="kms-organize-view" class="kms-panel-body" hidden>
+                    <div class="kms-field">
+                        <label for="kms-new-collection">Add Collection</label>
+                        <div style="display:flex;gap:6px;">
+                            <input type="text" id="kms-new-collection" class="kms-input" placeholder="Folder name...">
+                            <button type="button" id="kms-add-collection-btn" class="kms-btn">Add</button>
+                        </div>
+                    </div>
+                    <div id="kms-tree-container"></div>
+                    <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                        <button type="button" id="kms-export-btn" class="kms-btn">Export JSON</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center Panel: Interactive Graph -->
+            <section class="kms-graph-stage" aria-label="Knowledge graph visualization">
+                <canvas id="kms-canvas"></canvas>
+                <div id="kms-empty-hint" class="kms-empty-hint" hidden>No matching nodes found.</div>
+
+                <div class="kms-graph-legend">
+                    <span><i class="kms-dot paper"></i> Paper</span>
+                    <span><i class="kms-dot note"></i> Note</span>
+                </div>
+
+                <div class="kms-graph-controls">
+                    <button type="button" id="kms-zoom-in" class="kms-icon-btn" aria-label="Zoom in" title="Zoom in">+</button>
+                    <button type="button" id="kms-zoom-out" class="kms-icon-btn" aria-label="Zoom out" title="Zoom out">−</button>
+                    <button type="button" id="kms-zoom-fit" class="kms-icon-btn" aria-label="Reset graph view" title="Reset view">⟲</button>
+                </div>
+            </section>
+
+            <!-- Right Panel: Node Reader -->
+            <aside id="kms-reader-panel" class="kms-panel" aria-label="Selected item reader" hidden>
+                <div class="kms-panel-header">
+                    <span id="kms-reader-badge" class="kms-badge"></span>
+                    <button type="button" id="kms-reader-close" class="kms-icon-btn" style="width:26px;height:26px;" aria-label="Close reader">×</button>
+                </div>
+                <div class="kms-panel-body">
+                    <h2 id="kms-reader-title" class="kms-reader-title"></h2>
+                    <div id="kms-reader-meta" class="kms-reader-meta"></div>
+                    <div id="kms-reader-tags" class="kms-tags"></div>
+                    <div id="kms-reader-links" class="kms-paper-links"></div>
+                    <div id="kms-reader-content" class="kms-markdown"></div>
+                    <div id="kms-reader-backlinks" class="kms-backlinks" hidden>
+                        <h4>Connected Nodes</h4>
+                        <div id="kms-reader-backlinks-list"></div>
+                    </div>
+                    <div id="kms-reader-owner-actions" class="kms-reader-owner-actions" hidden>
+                        <button type="button" id="kms-edit-selected-btn" class="kms-btn">Edit</button>
+                        <button type="button" id="kms-delete-selected-btn" class="kms-btn kms-btn-danger">Delete</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Owner Sign-In Modal -->
+    <div id="kms-auth-modal" class="kms-modal-backdrop" hidden>
+        <div class="kms-modal" role="dialog" aria-modal="true" aria-labelledby="kms-auth-modal-title">
+            <h3 id="kms-auth-modal-title">Owner Workspace</h3>
+            <p>Enter a fine-grained GitHub token with <strong>Contents: Read &amp; Write</strong> permission on <code>nglguarino/my-portfolio</code>. It is stored only in this browser.</p>
+            <form id="kms-auth-form">
+                <div class="kms-field">
+                    <label for="kms-token-input">GitHub Personal Access Token</label>
+                    <input type="password" id="kms-token-input" class="kms-input" placeholder="github_pat_..." autocomplete="off">
+                </div>
+                <div id="kms-auth-msg" class="kms-status-msg"></div>
+                <div class="kms-form-actions">
+                    <div style="display:flex;gap:8px;">
+                        <button type="submit" id="kms-auth-submit" class="kms-btn kms-btn-primary">Verify &amp; Unlock</button>
+                        <button type="button" id="kms-local-draft-btn" class="kms-btn" hidden>Local Draft Mode</button>
+                    </div>
+                    <button type="button" id="kms-auth-cancel" class="kms-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="notes.js"></script>
+</body>
+</html>
