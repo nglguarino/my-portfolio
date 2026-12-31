@@ -8,18 +8,25 @@ From scratch using vanilla HTML, CSS, and JavaScript.
 
 This portfolio features:
 - **Responsive design** that works across desktop and mobile devices
+- **System-aligned dark & light mode** with manual toggle and persistent preference
+- **Interactive Notes Graph** connecting research papers, PDFs, and Markdown reading notes (read-only explorer for visitors, GitHub-synced workspace for owner)
 - **Project filtering system** to browse projects by category (AI, Web, Design, Writing, Strategy, Finance)
 - **Smooth animations** including grayscale-to-color transitions and subtle zoom effects
-- **Performance optimized** with lazy-loading videos and minimal dependencies
+- **Performance optimized** with lazy-loading videos and zero external JS dependencies
 
 ## Structure
 
 ```
 my-portfolio/
-├── index.html          # Home page with bio, research, and skills
-├── projects.html       # Projects showcase with filtering
-├── styles.css          # All styling and animations
-├── script.js           # Interactive features and filtering logic
+├── index.html          # Home page with bio, research, work, and skills
+├── projects.html       # Projects showcase with category filtering
+├── notes.html          # Interactive research notes & papers graph
+├── styles.css          # Theme tokens, layout, and component styling
+├── script.js           # Theme toggle controller and data-driven projects grid
+├── notes.js            # Force-directed graph engine, Markdown reader, and GitHub sync
+├── data/
+│   └── notes.json      # Graph nodes (papers & notes), collections, and links
+├── papers/             # Uploaded paper PDFs
 ├── images/             # Static images and logos
 ├── videos/             # Project demonstration videos
 ├── README.md           

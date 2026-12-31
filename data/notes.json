@@ -1,0 +1,88 @@
+{
+  "updatedAt": "2026-12-31T11:15:00Z",
+  "collections": [
+    "Narrative Hijacking",
+    "Information Ecosystems",
+    "Topic & Discourse Modeling"
+  ],
+  "nodes": [
+    {
+      "id": "note-narrative-hijacking",
+      "type": "note",
+      "title": "Proxies for Narrative Hijacking",
+      "collection": "Narrative Hijacking",
+      "tags": ["narratives", "social-media", "computational-social-science"],
+      "content": "Working framework on measuring **successful narrative hijacking** in social media data.\n\n### Core Question\nHow can we distinguish organic topical drift from deliberate co-optation of an existing discourse frame?\n\n- Track shifts in claim-level framing and actor attribution over time\n- Compare community adoption velocity before and after frame injection\n- Contrast against baseline topical structure from [[BERTopic: Neural topic modeling with a class-based TF-IDF procedure]] and ecosystem dynamics in [[Modeling Information Landscapes]]",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31"
+    },
+    {
+      "id": "note-information-landscapes",
+      "type": "note",
+      "title": "Modeling Information Landscapes",
+      "collection": "Information Ecosystems",
+      "tags": ["information-ecosystems", "discourse", "css"],
+      "content": "Information landscapes span both **social media** and broader media ecosystems (news outlets, institutional channels, and fringe forums).\n\n> Studying a single platform in isolation misses cross-platform seeding and amplification loops.\n\nConnected directly to [[Proxies for Narrative Hijacking]] and multi-level claim representations in [[From Topic Clusters to Narrative Structure]].",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31"
+    },
+    {
+      "id": "note-topics-vs-narratives",
+      "type": "note",
+      "title": "From Topic Clusters to Narrative Structure",
+      "collection": "Topic & Discourse Modeling",
+      "tags": ["clustering", "claims", "nlp"],
+      "content": "Clustering LLM-extracted claims with density-based embeddings recovers coherent **topics**, yet two texts in the same topical cluster often advance opposing narratives.\n\n- Claim extraction captures local persuasive units (see [[SemEval-2025 Task 10: Multilingual Characterization and Extraction of Narratives]])\n- Embedding clustering mirrors [[BERTopic: Neural topic modeling with a class-based TF-IDF procedure]] unless relational framing and actor roles are modeled explicitly",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31"
+    },
+    {
+      "id": "paper-bertopic-2022",
+      "type": "paper",
+      "title": "BERTopic: Neural topic modeling with a class-based TF-IDF procedure",
+      "authors": "Maarten Grootendorst",
+      "year": "2022",
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2203.05794",
+      "pdfPath": "",
+      "collection": "Topic & Discourse Modeling",
+      "tags": ["topic-modeling", "embeddings", "clustering"],
+      "content": "Combines transformer document embeddings, UMAP dimensionality reduction, HDBSCAN clustering, and `c-TF-IDF` topic representations.\n\nServes as a clean methodological reference point when evaluating whether putative narrative pipelines are capturing narrative structure or topical similarity.",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31"
+    },
+    {
+      "id": "paper-semeval-2025-task10",
+      "type": "paper",
+      "title": "SemEval-2025 Task 10: Multilingual Characterization and Extraction of Narratives",
+      "authors": "SemEval-2025 Task 10 Organizers",
+      "year": "2025",
+      "venue": "SemEval",
+      "url": "https://propaganda.math.unipd.it/semeval2025task10/",
+      "pdfPath": "",
+      "collection": "Topic & Discourse Modeling",
+      "tags": ["narratives", "news-corpora", "multilingual-nlp"],
+      "content": "Benchmark framework for Hierarchical Multi-label Narrative Classification using two-level domain taxonomies over multilingual online news.\n\nConnects to [[From Topic Clusters to Narrative Structure]] and motivates moving toward dynamic discourse proxies in [[Proxies for Narrative Hijacking]].",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31"
+    }
+  ],
+  "links": [
+    {
+      "source": "note-narrative-hijacking",
+      "target": "note-information-landscapes"
+    },
+    {
+      "source": "note-narrative-hijacking",
+      "target": "note-topics-vs-narratives"
+    },
+    {
+      "source": "note-topics-vs-narratives",
+      "target": "paper-bertopic-2022"
+    },
+    {
+      "source": "note-topics-vs-narratives",
+      "target": "paper-semeval-2025-task10"
+    }
+  ]
+}
